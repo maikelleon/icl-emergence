@@ -57,6 +57,13 @@ python3 rev_figs.py fig6                                          # Figure 6, wr
 python3 llm_probe/llm_probe.py summarize --out llm_probe/results   # table, CSV, and figure
 ```
 
+The clipping rule does not change the main observations, but three details depend on it (Section
+9.2). The check rescores the stored answers with and without clipping and reruns no model:
+
+```
+python3 llm_probe/clip_sensitivity.py                             # printed, a few seconds
+```
+
 ## Rerunning the probe
 
 A GPU is recommended. On Google Colab, upload `llm_probe_colab.ipynb` (Pythia-70M to -1B) or
@@ -78,6 +85,7 @@ in half precision on other hardware can change a small number of predictions.
 ## Files
 
 - `llm_probe.py`: the probe (`selftest`, `run`, `summarize`)
+- `clip_sensitivity.py`: results with and without the clipping rule
 - `llm_probe_colab.ipynb`, `llm_probe_colab_round2.ipynb`: the same code as Colab notebooks
 - `requirements.txt`: Python packages
 - `results/`: per-prompt outputs of the shipped run

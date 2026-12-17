@@ -46,8 +46,9 @@ code/
                       mean-ablation measured on fresh-task and pool contexts
   prereg.md           preregistration of the boundary-law test, recorded before the held-out runs
   rev_analysis.py     aggregates quoted in the text: phase-diagram cells, fine-resolution crossings
-                      with pool bootstrap, prediction-level distances, architecture controls,
-                      nonlinear family, dimension sweeps, run inventory
+                      with pool bootstrap, prediction-level distances and their sums at the
+                      boundary (Section 9.3), architecture controls, nonlinear family,
+                      dimension sweeps, run inventory
   rev_infer.py        analyses on saved weights: bootstrap and paired standard errors,
                       demonstration diversity at inference, sparse-family reference distances
   rev_distinct.py     distinguishability of pool tasks (normalized dMMSE posterior entropy)
@@ -59,7 +60,8 @@ code/
                       and checkpoints (ckpt_*.pt)
   figs/               Figures 1 to 6 as they appear in the manuscript
   llm_probe/          probe of in-context regression across Pythia checkpoints (Section 9.2,
-                      Figure 6): script, Colab notebooks, per-prompt results, and its own README
+                      Figure 6): script, Colab notebooks, per-prompt results, the sensitivity
+                      check of the clipping rule, and its own README
 ```
 
 ## Requirements
@@ -90,10 +92,11 @@ python3 rev_infer.py demo                      # demonstration diversity (result
 python3 rev_infer.py demo_summary              # the summary of rev_demo.json quoted in the text
 python3 rev_infer.py sparse                    # sparse-family distances (results/rev_sparse.json)
 python3 rev_distinct.py                        # distinguishability (results/rev_distinct.json)
+python3 llm_probe/clip_sensitivity.py          # Pythia probe with and without clipping, printed
 ```
 
 Each command finishes in seconds to a few minutes on a laptop CPU. `rev_analysis.py table` (or
-`fine`, `pred`, `arch`, `nl`, `dsweep`, `inventory`) prints a single section.
+`fine`, `pred`, `switch`, `arch`, `nl`, `dsweep`, `inventory`) prints a single section.
 
 The mechanistic probes rerun from the shipped checkpoints of the revision's instrumented runs, for
 example:
@@ -144,7 +147,9 @@ above regenerate the six figures, the six analysis files in `results/`, and the 
 `mech_s_M2` byte for byte, and they print Tables 2 and A.1 exactly as they appear in the manuscript.
 Two runs retrained from scratch with one thread each, `s_M6_s0` (Small) and `m_M12_s0` (Medium),
 reproduced every logged value and their final weights bit for bit. The logs of the 81 revision runs
-record the PyTorch version (2.15.0); the logs of the earlier campaigns do not.
+record the PyTorch version (2.15.0); the logs of the earlier campaigns do not. With a different
+build of the font or rendering libraries, the figures show the same data, but their text can shift by
+a few pixels, so the image files then differ.
 
 ## Log format
 

@@ -1,6 +1,6 @@
 """Revision analyses: aggregates every run (original and new) into the numbers
 reported in the revised manuscript. Usage: python3 rev_analysis.py [section ...]
-Sections: table, fine, pred, arch, nl, dsweep, inventory, all."""
+Sections: table, fine, pred, switch, arch, nl, dsweep, inventory, all."""
 import glob, json, math, os, re, random, sys
 from collections import defaultdict
 
@@ -200,6 +200,22 @@ def pred(tags=None):
     return rows
 
 
+# ------------------------------------------------- switching or averaging (Section 9.3)
+def switch():
+    """Sum of the normalized distances to the two references for the Medium boundary networks.
+    If every prediction equals one of the two references the sum is one on any evaluation set, and
+    if every prediction is a weighted average of them it is at most one."""
+    for M, tags in ((16, ('mech_m_M16_s0r', 'mech_m_M16_s1', 'mech_m_M16_s2')),
+                    (12, ('m_M12_s0', 'poolB_m_M12', 'poolC_m_M12'))):
+        for t in tags:
+            e = final(t)
+            parts = []
+            for s in ('fresh', 'pool'):
+                dr, dg = e[f'Dr_{s}'] / e[f'Drg_{s}'], e[f'Dg_{s}'] / e[f'Drg_{s}']
+                parts.append(f'{s}: d_r={dr:.3f} d_g={dg:.3f} sum={dr + dg:.3f}')
+            print(f'M={M:3d} {t:16s} ' + '   '.join(parts))
+
+
 # ------------------------------------------------------------ architecture control
 def arch():
     for name, tags in (('Medium', [f'm_M16_s{s}' for s in (1, 2)] + ['m_M16']),
@@ -287,7 +303,7 @@ def inventory():
 
 if __name__ == '__main__':
     secs = sys.argv[1:] or ['all']
-    for s in ('table', 'fine', 'pred', 'arch', 'nl', 'dsweep', 'inventory'):
+    for s in ('table', 'fine', 'pred', 'switch', 'arch', 'nl', 'dsweep', 'inventory'):
         if 'all' in secs or s in secs:
             print(f'\n===== {s} =====')
             globals()[s]()

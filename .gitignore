@@ -13,5 +13,9 @@ code/STOP
 # Campaign-driver process ids
 code/sweep*.pid
 
+# Written by code/llm_probe/llm_probe.py summarize
+code/llm_probe/results/summary.csv
+code/llm_probe/results/probe_summary.png
+
 # Resume files written during training
 code/results/resume_*.pt
